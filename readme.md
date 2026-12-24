@@ -1,8 +1,5 @@
 # THEE Lakehouse Atrium
 
-[![Release](https://img.shields.io/github/v/release/upioneer/lakehouse-atrium?display_name=tag)](https://github.com/upioneer/lakehouse-atrium/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/upioneer/lakehouse-atrium/ci.yml?branch=main)](https://github.com/upioneer/lakehouse-atrium/actions/workflows/ci.yml)
-[![Repo Size](https://img.shields.io/github/repo-size/upioneer/lakehouse-atrium)](https://github.com/upioneer/lakehouse-atrium)
 [![License](https://img.shields.io/badge/license-Proprietary-slate)](./LICENSE.md)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)

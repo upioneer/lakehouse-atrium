@@ -8,7 +8,7 @@
     "dev:server": "pnpm --filter @lakehouse/server dev",
     "dev:web": "pnpm --filter @lakehouse/web dev",
     "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter @lakehouse/core build && pnpm -r typecheck",
     "test": "pnpm --filter @lakehouse/core test"
   },
   "engines": {

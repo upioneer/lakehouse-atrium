@@ -25,11 +25,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build workspaces
+        run: pnpm build
+
       - name: Typecheck
         run: pnpm typecheck
 
       - name: Run core tests
         run: pnpm test
-
-      - name: Build workspaces
-        run: pnpm build
