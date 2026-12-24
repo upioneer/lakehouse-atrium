@@ -1,0 +1,36 @@
+{
+  "$schema": "https://code-scaffold.com/schemas/v1/skill-manifest.json",
+  "specification": "https://code-scaffold.com/spec/v1",
+  "name": "code_scaffold_playwright_skill",
+  "version": "7",
+  "description": "Browser automation and end-to-end testing with Playwright",
+  "entryPoint": "./SKILL.md",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "requiredPermissions": [
+    "fs:read",
+    "fs:write",
+    "net:connect"
+  ],
+  "category": "Web Automation & Scraping",
+  "keywords": [
+    "playwright",
+    "browser-automation",
+    "e2e-testing",
+    "mobile-viewports",
+    "layout-overflow",
+    "visual-qa",
+    "yaml-workflows",
+    "run-recording",
+    "browser-testing",
+    "cross-browser",
+    "screenshot-testing",
+    "trace-viewer",
+    "headless-chromium",
+    "test-automation",
+    "responsive-testing"
+  ],
+  "hasSandbox": false,
+  "integrity": "cs:sha256:d9438d33f7bb951030708ad49ee0748f808c7bcc59a3e018764a229369159bae"
+}

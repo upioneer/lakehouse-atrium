@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "BlowBrush";
+  src: url("/fonts/blowbrush.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --sun-elev: 7.5;
+  --w-night: 0;
+  --w-twilight: 0.72;
+  --w-day: 0.28;
+  --display-bri: 0.94;
+  --font-scale: 1;
+  --ease-atrium: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font-wordmark: "BlowBrush", "Permanent Marker", cursive;
+  --font-display: "DM Sans", "Inter", system-ui, sans-serif;
+  --font-deco: "Poiret One", "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Theme 1: Art Deco (Luxury Miami) */
+:root[data-theme="art-deco"] {
+  --sky-top-night: oklch(14% 0.036 244);
+  --sky-top-twilight: oklch(26% 0.055 245);
+  --sky-top-day: oklch(78% 0.042 224);
+
+  --sky-mid-night: oklch(19% 0.048 222);
+  --sky-mid-twilight: oklch(46% 0.072 48);
+  --sky-mid-day: oklch(88% 0.025 84);
+
+  --sky-low-night: oklch(21% 0.045 205);
+  --sky-low-twilight: oklch(68% 0.088 64);
+  --sky-low-day: oklch(93% 0.018 82);
+
+  --ink-night: oklch(93% 0.016 84);
+  --ink-twilight: oklch(95% 0.02 78);
+  --ink-day: oklch(22% 0.035 232);
+
+  --muted-night: oklch(70% 0.028 215);
+  --muted-twilight: oklch(82% 0.032 72);
+  --muted-day: oklch(42% 0.032 230);
+
+  --horizon-night: oklch(13% 0.032 235);
+  --horizon-day: oklch(34% 0.045 225);
+
+  --ground-night: oklch(11% 0.028 238);
+  --ground-day: oklch(82% 0.024 80);
+
+  --accent-base: #D4AF37;
+  --accent-warn: #D98F4E;
+  --accent-alert: #C96A52;
+  --accent-nominal: #68B09A;
+}
+
+/* Theme 2: Midcentury Modern (Palm Springs) */
+:root[data-theme="midcentury"] {
+  --sky-top-night: oklch(16% 0.02 88);
+  --sky-top-twilight: oklch(30% 0.048 64);
+  --sky-top-day: oklch(80% 0.034 118);
+
+  --sky-mid-night: oklch(21% 0.024 102);
+  --sky-mid-twilight: oklch(52% 0.068 54);
+  --sky-mid-day: oklch(89% 0.022 82);
+
+  --sky-low-night: oklch(24% 0.028 112);
+  --sky-low-twilight: oklch(68% 0.075 68);
+  --sky-low-day: oklch(92% 0.02 78);
+
+  --ink-night: oklch(92% 0.02 80);
+  --ink-twilight: oklch(95% 0.022 80);
+  --ink-day: oklch(24% 0.025 75);
+
+  --muted-night: oklch(72% 0.025 98);
+  --muted-twilight: oklch(84% 0.032 76);
+  --muted-day: oklch(46% 0.028 80);
+
+  --horizon-night: oklch(14% 0.022 72);
+  --horizon-day: oklch(36% 0.038 72);
+
+  --ground-night: oklch(12% 0.018 78);
+  --ground-day: oklch(83% 0.024 76);
+
+  --accent-base: #C85A32;
+  --accent-warn: #D4943A;
+  --accent-alert: #B84737;
+  --accent-nominal: #7A9A7E;
+}
+
+/* Theme 3: Obsidian Slate */
+:root[data-theme="obsidian-slate"] {
+  --sky-top-night: oklch(14% 0.01 250);
+  --sky-top-twilight: oklch(24% 0.018 248);
+  --sky-top-day: oklch(77% 0.014 246);
+
+  --sky-mid-night: oklch(18% 0.012 248);
+  --sky-mid-twilight: oklch(36% 0.024 235);
+  --sky-mid-day: oklch(86% 0.01 245);
+
+  --sky-low-night: oklch(21% 0.014 242);
+  --sky-low-twilight: oklch(49% 0.035 72);
+  --sky-low-day: oklch(90% 0.008 245);
+
+  --ink-night: oklch(92% 0.008 245);
+  --ink-twilight: oklch(94% 0.012 240);
+  --ink-day: oklch(20% 0.012 250);
+
+  --muted-night: oklch(68% 0.012 248);
+  --muted-twilight: oklch(78% 0.014 242);
+  --muted-day: oklch(44% 0.012 248);
+
+  --horizon-night: oklch(12% 0.01 250);
+  --horizon-day: oklch(32% 0.014 248);
+
+  --ground-night: oklch(11% 0.009 250);
+  --ground-day: oklch(80% 0.01 246);
+
+  --accent-base: #4CA882;
+  --accent-warn: #D99B43;
+  --accent-alert: #CE6457;
+  --accent-nominal: #4CA882;
+}
+
+/* Derived continuous solar-interpolated tokens */
+:root {
+  --ink: color-mix(
+    in oklch,
+    color-mix(in oklch, var(--ink-night) calc(var(--w-night) * 100%), var(--ink-twilight) calc(var(--w-twilight) * 100%))
+      calc((var(--w-night) + var(--w-twilight)) * 100%),
+    var(--ink-day) calc(var(--w-day) * 100%)
+  );
+  --ink-muted: color-mix(
+    in oklch,
+    color-mix(in oklch, var(--muted-night) calc(var(--w-night) * 100%), var(--muted-twilight) calc(var(--w-twilight) * 100%))
+      calc((var(--w-night) + var(--w-twilight)) * 100%),
+    var(--muted-day) calc(var(--w-day) * 100%)
+  );
+  --horizon-fill: color-mix(
+    in oklch,
+    var(--horizon-night) calc((var(--w-night) + var(--w-twilight) * 0.72) * 100%),
+    var(--horizon-day) calc((var(--w-day) + var(--w-twilight) * 0.28) * 100%)
+  );
+  --ground-fill: color-mix(
+    in oklch,
+    var(--ground-night) calc((var(--w-night) + var(--w-twilight) * 0.68) * 100%),
+    var(--ground-day) calc((var(--w-day) + var(--w-twilight) * 0.32) * 100%)
+  );
+  --ink-horizon: color-mix(in oklch, var(--ink-night) 92%, var(--accent) 8%);
+  --ink-horizon-muted: color-mix(in oklch, var(--ink-night) 64%, var(--horizon-night) 36%);
+  --hairline: color-mix(in oklch, var(--ink) 18%, transparent);
+  --hairline-horizon: color-mix(in oklch, var(--ink-night) 22%, transparent);
+  --hairline-accent: color-mix(in oklch, var(--accent) 45%, transparent);
+  --accent: var(--accent-override, var(--accent-base));
+  --ink-adaptive: var(--ink);
+  --ink-muted-adaptive: var(--ink-muted);
+  --accent-sky-adaptive: var(--accent);
+  --accent-mid-adaptive: var(--accent);
+  --nominal-horizon-adaptive: var(--accent-nominal);
+  --text-adaptive-shadow: 0 2px 18px color-mix(in oklch, var(--horizon-night) 36%, transparent);
+  --text-accent-shadow: 0 2px 14px color-mix(in oklch, var(--horizon-night) 45%, transparent);
+  --text-accent-mid-shadow: 0 2px 14px color-mix(in oklch, var(--horizon-night) 45%, transparent);
+  --scrim: color-mix(in oklch, var(--horizon-night) 72%, transparent);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ground-night);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  user-select: none;
+}
+
+.atrium-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  transition:
+    color 1.2s var(--ease-atrium),
+    background-color 1.2s var(--ease-atrium);
+}
+
+.atrium-canvas-stage {
+  position: absolute;
+  inset: 0;
+  transition:
+    filter 0.9s var(--ease-atrium),
+    transform 1.1s var(--ease-atrium),
+    opacity 0.9s var(--ease-atrium);
+}
+
+.atrium-canvas-stage--dimmed {
+  filter: blur(7px) saturate(0.86) brightness(0.76);
+  transform: scale(1.018);
+}
+
+.atrium-dim-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-color: oklch(10% 0.01 245);
+  opacity: calc(1 - var(--display-bri));
+  transition: opacity 0.65s var(--ease-atrium);
+  z-index: 60;
+}
+
+.atrium-sleep-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-color: oklch(9% 0.012 245);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2rem 2.5rem;
+  opacity: 0;
+  transition: opacity 1s var(--ease-atrium);
+  z-index: 70;
+}
+
+.atrium-sleep-veil--active {
+  opacity: 1;
+}
+
+.atrium-wordmark {
+  font-family: var(--font-wordmark);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 0.92;
+  color: var(--ink-adaptive);
+  text-shadow: var(--text-adaptive-shadow);
+}
+
+.atrium-text-contrast {
+  text-shadow: var(--text-adaptive-shadow);
+}
+
+.atrium-accent-contrast {
+  text-shadow: var(--text-accent-shadow);
+}
+
+.atrium-accent-mid-contrast {
+  text-shadow: var(--text-accent-mid-shadow);
+}
+
+.atrium-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.atrium-deco-num {
+  font-family: var(--font-deco);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Burn-in protection: subtle +/-2px orbital shift over 12 minutes */
+@keyframes atrium-pixel-shift {
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  25% {
+    transform: translate3d(2px, -1.5px, 0);
+  }
+  50% {
+    transform: translate3d(0.5px, 2px, 0);
+  }
+  75% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+}
+
+.atrium-burnin-shift {
+  animation: atrium-pixel-shift 720s linear infinite;
+  will-change: transform;
+}
+
+@keyframes atrium-pulse-soft {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.atrium-pulse {
+  animation: atrium-pulse-soft 3.6s ease-in-out infinite;
+}
+
+@keyframes atrium-fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.atrium-enter {
+  animation: atrium-fade-rise 0.72s var(--ease-atrium) forwards;
+}
+
+/* Smooth symbol rotation fade for MarketTicker */
+@keyframes atrium-ticker-swap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.atrium-ticker-swap {
+  animation: atrium-ticker-swap 0.42s var(--ease-atrium) both;
+}
+
+/* Clipped per-digit odometer roll for live market ticks */
+.atrium-roll-cell {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.atrium-roll-layer {
+  grid-area: 1 / 1;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@keyframes atrium-roll-out-up {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, -105%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes atrium-roll-in-up {
+  from {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes atrium-roll-out-down {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes atrium-roll-in-down {
+  from {
+    transform: translate3d(0, -105%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.atrium-roll-out-up {
+  animation: atrium-roll-out-up 460ms var(--ease-atrium) both;
+}
+
+.atrium-roll-in-up {
+  animation: atrium-roll-in-up 460ms var(--ease-atrium) both;
+}
+
+.atrium-roll-out-down {
+  animation: atrium-roll-out-down 460ms var(--ease-atrium) both;
+}
+
+.atrium-roll-in-down {
+  animation: atrium-roll-in-down 460ms var(--ease-atrium) both;
+}
+
+@keyframes atrium-tick-flash-up {
+  0% {
+    color: var(--nominal-horizon-adaptive);
+    text-shadow: 0 0 12px color-mix(in oklch, var(--nominal-horizon-adaptive) 55%, transparent);
+  }
+  100% {
+    color: var(--ink-horizon);
+    text-shadow: none;
+  }
+}
+
+@keyframes atrium-tick-flash-down {
+  0% {
+    color: var(--accent-alert);
+    text-shadow: 0 0 12px color-mix(in oklch, var(--accent-alert) 55%, transparent);
+  }
+  100% {
+    color: var(--ink-horizon);
+    text-shadow: none;
+  }
+}
+
+.atrium-tick-flash-up {
+  animation: atrium-tick-flash-up 1.4s var(--ease-atrium) both;
+}
+
+.atrium-tick-flash-down {
+  animation: atrium-tick-flash-down 1.4s var(--ease-atrium) both;
+}
+
+@keyframes atrium-tick-badge {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.atrium-tick-badge {
+  animation: atrium-tick-badge 2.6s var(--ease-atrium) both;
+}
+
+/* Borderless fixed-track formatting preventing horizontal bounce */
+.atrium-ticker-block {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.atrium-ticker-grid--primary {
+  display: inline-grid;
+  align-items: center;
+  column-gap: 0.45em;
+  grid-template-columns: 3.8em 0.85em 5.6em 5.6em;
+}
+
+.atrium-ticker-grid--mover {
+  display: inline-grid;
+  align-items: center;
+  column-gap: 0.45em;
+  grid-template-columns: 4.1em 3.8em 0.85em 5.6em;
+}
+
+/* Opt-in Severe Weather Alert Banner (unmistakable life-safety readability) */
+@keyframes atrium-beacon-pulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.atrium-severe-banner {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 55;
+  color: #fff6f6;
+  box-shadow: 0 6px 28px rgba(10, 4, 6, 0.55);
+  border-bottom: 1px solid rgba(255, 224, 224, 0.28);
+  transition: background 0.5s var(--ease-atrium);
+}
+
+.atrium-severe-banner--warning {
+  background: linear-gradient(90deg, #8e151b 0%, #ad1f26 52%, #7a1217 100%);
+}
+
+.atrium-severe-banner--watch {
+  background: linear-gradient(90deg, #7c2d12 0%, #a33a16 52%, #68210c 100%);
+}
+
+.atrium-severe-beacon {
+  animation: atrium-beacon-pulse 1.8s ease-in-out infinite;
+}
+
+/* Subtle Art Deco stepped corner hairline marks */
+.deco-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  border-color: color-mix(in oklch, var(--accent) 42%, transparent);
+}
+.deco-corner--tl {
+  top: 20px;
+  left: 20px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.deco-corner--tr {
+  top: 20px;
+  right: 20px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+.deco-corner--bl {
+  bottom: 20px;
+  left: 20px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+.deco-corner--br {
+  bottom: 20px;
+  right: 20px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Custom hairline range input inside DevSimDrawer */
+.sim-slider {
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+}
+.sim-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--accent);
+  cursor: pointer;
+}

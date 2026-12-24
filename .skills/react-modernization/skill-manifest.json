@@ -1,0 +1,37 @@
+{
+  "$schema": "https://code-scaffold.com/schemas/v1/skill-manifest.json",
+  "specification": "https://code-scaffold.com/spec/v1",
+  "name": "react-modernization",
+  "version": "2",
+  "description": "Comprehensive guide and references for modern React 19 development, best practices, validatons, and UI styling using HeroUI, Radix, shadcn/ui, and Framer Motion.",
+  "entryPoint": "./SKILL.md",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "requiredPermissions": [
+    "fs:read",
+    "fs:write",
+    "net:connect"
+  ],
+  "category": "Frontend & UI Design",
+  "keywords": [
+    "react-modernization",
+    "react-19",
+    "react-server-components",
+    "server-actions",
+    "modernization",
+    "nextjs",
+    "state-management",
+    "react-compiler",
+    "react-suspense",
+    "shadcn-ui",
+    "radix-ui",
+    "heroui",
+    "framer-motion",
+    "react-migration",
+    "concurrent-rendering",
+    "typescript-react"
+  ],
+  "hasSandbox": false,
+  "integrity": "cs:sha256:39d5e72c54eb5d79369a72b28fb86df987c03c1e3f3e1492312d9f25b5b9c616"
+}

@@ -1,0 +1,15 @@
+{
+  "label": "Changelog Plus",
+  "description": "Automated immutable release history, architectural decision ledger (why X over Y), and living operational page map pipeline: versioned changelog authoring, public-safe disclosure interviews, blast-radius failure matrices, positive validation probes, degraded-mode workarounds, headless TUI and declarative web capture, failure gates, and root README synchronization.",
+  "version": "7",
+  "target": ".skills/changelog-plus",
+  "hasSandbox": false,
+  "logo": [
+    "   ██████╗██╗  ██╗ █████╗ ███╗   ██╗ ██████╗ ███████╗██╗      ██████╗  ██████╗   ",
+    "  ██╔════╝██║  ██║██╔══██╗████╗  ██║██╔════╝ ██╔════╝██║     ██╔═══██╗██╔════╝   ",
+    "  ██║     ███████║███████║██╔██╗ ██║██║  ███╗█████╗  ██║     ██║   ██║██║  ███╗  ",
+    "  ██║     ██╔══██║██╔══██║██║╚██╗██║██║   ██║██╔══╝  ██║     ██║   ██║██║   ██║  ",
+    "  ╚██████╗██║  ██║██║  ██║██║ ╚████║╚██████╔╝███████╗███████╗╚██████╔╝╚██████╔╝  ",
+    "   ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝╚══════╝ ╚═════╝  ╚═════╝   "
+  ]
+}

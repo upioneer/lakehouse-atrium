@@ -1,0 +1,51 @@
+{
+  "$schema": "https://code-scaffold.com/schemas/v1/skill-manifest.json",
+  "specification": "https://code-scaffold.com/spec/v1",
+  "name": "code_scaffold_docker_skill",
+  "version": "4",
+  "description": "Comprehensive Docker Engine and Docker Sandboxes engineering arsenal featuring microVM AI agent isolation with the sbx CLI, local and cloud sandboxes, Kits v3, declarative sbxenv.yaml environments, host-side credential proxy and MCP gateway, network and Cedar governance policies, the TypeScript Sandboxes SDK, the Ephemeral Swapper Protocol, BuildKit optimization, and sidecar diagnostics.",
+  "entryPoint": "./SKILL.md",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "requiredPermissions": [
+    "fs:read",
+    "fs:write",
+    "net:connect"
+  ],
+  "category": "DevOps & Infrastructure",
+  "keywords": [
+    "docker",
+    "docker-sandboxes",
+    "sbx-cli",
+    "microvm-isolation",
+    "ai-agent-sandboxes",
+    "cloud-sandboxes",
+    "sandbox-kits",
+    "sbxenv",
+    "mcp-gateway",
+    "network-policy",
+    "credential-proxy",
+    "sandboxes-sdk",
+    "container-engine",
+    "ephemeral-swapper",
+    "in-place-updates",
+    "zero-downtime",
+    "buildkit",
+    "multi-stage-builds",
+    "distroless",
+    "sidecar-diagnostics",
+    "image-optimization",
+    "dockerfile",
+    "docker-compose",
+    "container-security",
+    "build-cache",
+    "healthchecks",
+    "container-networking",
+    "rolling-updates",
+    "container-debugging",
+    "gpu-passthrough"
+  ],
+  "hasSandbox": false,
+  "integrity": "cs:sha256:62d0b73534782320122a778002c1f96218021ebb54889f7fa98ad3d45fea05f9"
+}

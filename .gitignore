@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules/
+target/
+dist/
+data/
+.vite/
+*.tsbuildinfo
+
+# Code Scaffold Project Details (Local Context)
+project_details/*.md
+!project_details/readme.md
+
+!project_details/changelog/
+project_details/changelog/page-map.local.md
+!project_details/playbooks/
+!project_details/proof/
